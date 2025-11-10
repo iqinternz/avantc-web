@@ -1,0 +1,609 @@
+/* ============================================ */
+/* ADVANCED MOBILE OPTIMIZATION STYLES         */
+/* ============================================ */
+
+/* Mobile-First Typography Improvements */
+@media (max-width: 768px) {
+  /* Base Typography Adjustments */
+  :root {
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-md: 18px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 28px;
+    --font-size-3xl: 32px;
+    --font-size-4xl: 36px;
+  }
+
+  body {
+    font-size: var(--font-size-base) !important;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+
+  h1 { 
+    font-size: clamp(28px, 8vw, 36px) !important;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  
+  h2 { 
+    font-size: clamp(24px, 6vw, 32px) !important;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  
+  h3 { 
+    font-size: clamp(20px, 5vw, 28px) !important;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  p, li {
+    font-size: 16px !important;
+    line-height: 1.7;
+  }
+}
+
+/* Enhanced Mobile Navigation */
+@media (max-width: 1023px) {
+  /* Hamburger Menu Styling */
+  .nav-toggle {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1002;
+    position: relative;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+  }
+
+  .nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -8px);
+  }
+
+  /* Mobile Navigation Menu */
+  .nav-menu {
+    position: fixed !important;
+    top: 70px !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: calc(100vh - 70px) !important;
+    background: var(--color-surface) !important;
+    transition: left 0.3s ease !important;
+    overflow-y: auto !important;
+    z-index: 1000 !important;
+    padding: 20px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .nav-menu.active {
+    left: 0 !important;
+  }
+
+  .nav-menu ul {
+    flex-direction: column !important;
+    gap: 0 !important;
+    width: 100% !important;
+  }
+
+  .nav-menu li {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .nav-menu a {
+    display: block !important;
+    padding: 16px 20px !important;
+    font-size: 18px !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    transition: background 0.2s ease !important;
+  }
+
+  .nav-menu a:hover, .nav-menu a:active {
+    background: var(--color-secondary) !important;
+    padding-left: 28px !important;
+  }
+
+  /* Fix header for mobile */
+  .navbar {
+    padding: 12px 16px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1001 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .nav-container {
+    padding: 0 16px !important;
+  }
+}
+
+/* Mobile Touch-Friendly Buttons and Links */
+@media (max-width: 768px) {
+  /* Increase touch target sizes */
+  button, .btn, .button, a.button {
+    min-height: 48px !important;
+    min-width: 48px !important;
+    padding: 12px 24px !important;
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+
+  /* Ensure clickable areas are large enough */
+  a, .clickable {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+    padding: 0 12px;
+  }
+
+  /* Form elements optimization */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    min-height: 48px !important;
+    font-size: 16px !important;
+    padding: 12px 16px !important;
+    border-radius: 8px !important;
+  }
+
+  /* Fix iOS zoom on input focus */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    font-size: 16px !important;
+  }
+}
+
+/* Mobile Grid and Layout Optimizations */
+@media (max-width: 768px) {
+  /* Convert all multi-column grids to single column */
+  .grid,
+  .row,
+  [class*="grid-"],
+  [class*="col-"] {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Specific grid fixes */
+  .services-grid,
+  .features-grid,
+  .about-grid,
+  .contact-grid,
+  .training-grid,
+  .certification-grid,
+  .process-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  /* Card layouts for mobile */
+  .service-card,
+  .feature-card,
+  .certification-card,
+  .training-card,
+  .process-card,
+  .card {
+    width: 100% !important;
+    margin: 0 0 20px 0 !important;
+    padding: 20px !important;
+  }
+
+  /* Flex containers to column */
+  .flex-container,
+  [class*="flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* Hero section optimization */
+  .hero,
+  .hero-section {
+    padding: 40px 20px !important;
+    text-align: center !important;
+    min-height: auto !important;
+  }
+
+  .hero h1,
+  .hero-title {
+    font-size: clamp(28px, 8vw, 40px) !important;
+    margin-bottom: 16px !important;
+  }
+
+  .hero p,
+  .hero-description {
+    font-size: 18px !important;
+    margin-bottom: 24px !important;
+  }
+}
+
+/* Mobile Spacing and Padding Adjustments */
+@media (max-width: 768px) {
+  /* Section padding */
+  section,
+  .section {
+    padding: 40px 16px !important;
+  }
+
+  /* Container padding */
+  .container {
+    padding: 0 16px !important;
+    max-width: 100% !important;
+  }
+
+  /* Reduce margins between elements */
+  * + * {
+    margin-top: 0.75em;
+  }
+
+  /* Card spacing */
+  .card + .card {
+    margin-top: 20px;
+  }
+
+  /* List items spacing */
+  li {
+    margin-bottom: 12px !important;
+  }
+
+  /* Paragraph spacing */
+  p {
+    margin-bottom: 16px !important;
+  }
+}
+
+/* Mobile-Specific Component Styles */
+@media (max-width: 768px) {
+  /* Dropdown menus for mobile */
+  .dropdown-menu {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    padding: 16px !important;
+    box-shadow: none !important;
+    border: 1px solid var(--color-border) !important;
+    margin-top: 8px !important;
+  }
+
+  .dropdown-category {
+    width: 100% !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 20px !important;
+    border-bottom: 1px solid var(--color-border) !important;
+  }
+
+  .dropdown-category:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Modal adjustments */
+  .modal,
+  .modal-content {
+    width: 95% !important;
+    max-width: 100% !important;
+    margin: 10px !important;
+    padding: 20px !important;
+  }
+
+  /* Table responsive wrapper */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Footer adjustments */
+  .footer,
+  footer {
+    padding: 40px 16px !important;
+  }
+
+  .footer-content {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  .footer-section {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  /* Social links in footer */
+  .footer-social {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 16px !important;
+  }
+}
+
+/* Mobile Image Optimizations */
+@media (max-width: 768px) {
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Hero images */
+  .hero-image,
+  .hero img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 300px !important;
+    object-fit: cover !important;
+  }
+
+  /* Logo sizing */
+  .logo,
+  .navbar-logo {
+    max-width: 150px !important;
+    height: auto !important;
+  }
+
+  /* Gallery and portfolio images */
+  .gallery-item,
+  .portfolio-item {
+    width: 100% !important;
+    margin-bottom: 16px !important;
+  }
+}
+
+/* Specific Mobile Fixes for Common Issues */
+@media (max-width: 768px) {
+  /* Prevent horizontal scroll */
+  body {
+    overflow-x: hidden !important;
+  }
+
+  /* Fix overflow issues */
+  * {
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Hide desktop-only elements */
+  .desktop-only,
+  .hide-mobile {
+    display: none !important;
+  }
+
+  /* Show mobile-only elements */
+  .mobile-only,
+  .show-mobile {
+    display: block !important;
+  }
+
+  /* Fix z-index stacking */
+  .navbar {
+    z-index: 1000 !important;
+  }
+
+  .modal {
+    z-index: 2000 !important;
+  }
+
+  /* WhatsApp float button adjustment */
+  .whatsapp-float {
+    bottom: 20px !important;
+    right: 20px !important;
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
+/* Small Mobile Devices (max-width: 480px) */
+@media (max-width: 480px) {
+  /* Even smaller typography for tiny screens */
+  :root {
+    --font-size-xs: 11px;
+    --font-size-sm: 13px;
+    --font-size-base: 15px;
+    --font-size-md: 17px;
+    --font-size-lg: 19px;
+    --font-size-xl: 22px;
+    --font-size-2xl: 26px;
+    --font-size-3xl: 30px;
+    --font-size-4xl: 34px;
+  }
+
+  /* Tighter spacing */
+  section,
+  .section {
+    padding: 32px 12px !important;
+  }
+
+  .container {
+    padding: 0 12px !important;
+  }
+
+  /* Smaller buttons for tiny screens */
+  button, .btn {
+    padding: 10px 20px !important;
+    font-size: 15px !important;
+  }
+
+  /* Adjust hero section */
+  .hero h1 {
+    font-size: 26px !important;
+  }
+
+  .hero p {
+    font-size: 16px !important;
+  }
+
+  /* Smaller cards */
+  .card {
+    padding: 16px !important;
+  }
+}
+
+/* Landscape Mobile Optimization */
+@media (max-width: 812px) and (orientation: landscape) {
+  /* Reduce vertical padding in landscape */
+  .navbar {
+    padding: 8px 16px !important;
+  }
+
+  .hero {
+    padding: 30px 20px !important;
+    min-height: auto !important;
+  }
+
+  section {
+    padding: 30px 20px !important;
+  }
+
+  /* Adjust navigation menu height */
+  .nav-menu {
+    height: calc(100vh - 50px) !important;
+    top: 50px !important;
+  }
+
+  /* Side-by-side layout for some elements */
+  .services-grid,
+  .features-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+}
+
+/* Performance Optimizations for Mobile */
+@media (max-width: 768px) {
+  /* Reduce animations on mobile for better performance */
+  * {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
+  }
+
+  /* Disable parallax effects on mobile */
+  .parallax {
+    background-attachment: scroll !important;
+  }
+
+  /* Optimize box shadows */
+  .card,
+  .modal,
+  .dropdown {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  }
+}
+
+/* Accessibility Improvements for Mobile */
+@media (max-width: 768px) {
+  /* Focus styles for touch devices */
+  :focus {
+    outline: 3px solid var(--color-primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Skip to content link */
+  .skip-to-content {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-primary);
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+  }
+
+  .skip-to-content:focus {
+    top: 0;
+  }
+}
+
+/* iOS Specific Fixes */
+@supports (-webkit-touch-callout: none) {
+  /* iOS only styles */
+  input, textarea, select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+
+  /* Fix iOS bounce scroll */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Fix iOS button styles */
+  button, .btn {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Android Specific Fixes */
+@media (max-width: 768px) {
+  /* Android chrome address bar compensation */
+  .hero {
+    min-height: calc(100vh - 56px);
+  }
+}
+
+/* Progressive Enhancement for Modern Browsers */
+@supports (display: grid) {
+  @media (max-width: 768px) {
+    .modern-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 20px !important;
+    }
+  }
+}
+
+/* Dark Mode Mobile Optimizations */
+@media (max-width: 768px) and (prefers-color-scheme: dark) {
+  .navbar {
+    background: var(--color-surface) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+  }
+
+  .nav-menu {
+    background: var(--color-surface) !important;
+  }
+
+  .card {
+    background: var(--color-surface) !important;
+    border: 1px solid var(--color-border) !important;
+  }
+}

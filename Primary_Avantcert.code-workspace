@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../../../../../Applications/XAMPP/xamppfiles/htdocs/salesforce-crm"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Primary_Avantcert"
+	}
+}
